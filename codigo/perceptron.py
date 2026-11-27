@@ -1,7 +1,6 @@
 """
-================================================================================
 PROYECTO ACADÉMICO: PERCEPTRÓN SIMPLE Y COMPUERTAS LÓGICAS (AND / OR)
-================================================================================
+
 Descripción:
     Implementación desde cero de un perceptrón clásico de una sola neurona
     (modelo de Rosenblatt, 1958) capaz de aprender las tablas de verdad de las
@@ -18,11 +17,6 @@ Nota metodológica:
       función de activación diferenciable como la sigmoide para derivar el MSE),
       el perceptrón clásico actualiza sus parámetros directamente a partir del
       error discreto (y - y_pred) en {-1, 0, +1}.
-
-Autor(es): [NOMBRES DE LOS INTEGRANTES]
-Programa:  Ingeniería de Sistemas
-Docente:   [NOMBRE DEL DOCENTE]
-================================================================================
 """
 
 import argparse
