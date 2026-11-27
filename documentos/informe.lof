@@ -1,0 +1,3 @@
+\contentsline {figure}{\numberline {1}{\ignorespaces Arquitectura computacional del perceptrón simple de una sola neurona propuesto por Rosenblatt (1958).}}{2}{figure.1}%
+\contentsline {figure}{\numberline {2}{\ignorespaces Izquierda: evolución experimental del MSE del perceptrón en Python para las compuertas AND y OR. Derecha: trayectoria iterativa de minimización mediante descenso del gradiente.}}{8}{figure.2}%
+\contentsline {figure}{\numberline {3}{\ignorespaces Hiperplanos (rectas) de separación lineal aprendidos por el perceptrón para las compuertas lógicas AND y OR.}}{10}{figure.3}%
