@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perceptrón y Compuertas Lógicas | Proyecto Universitario de IA</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot"></span>
+        <span>NeuroLogic &bull; Perceptrón IA</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">&#9776;</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#informacion">Información del Proyecto</a></li>
+        <li><a href="#simulador">Laboratorio Interactivo</a></li>
+        <li><a href="#recursos">Recursos Descargables</a></li>
+        <li><a href="#academico">Información Académica</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- A. INICIO -->
+  <header id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <div class="hero-badge">Proyecto Académico &bull; Inteligencia Artificial y Redes Neuronales</div>
+        <h1>Perceptrón y <span>compuertas lógicas</span></h1>
+        <p class="hero-desc">
+          Implementación matemática y computacional de un perceptrón simple de una sola neurona capaz de aprender de forma autónoma las tablas de verdad de las compuertas lógicas <strong>AND (Y)</strong> y <strong>OR (O)</strong> sin programación de reglas condicionales fijas.
+        </p>
+        <div class="objective-box">
+          <strong>Objetivo del Proyecto</strong>
+          Demostrar cómo una neurona artificial ajusta iterativamente sus pesos sinápticos y su sesgo a partir de ejemplos binarios, evaluando su desempeño mediante el Error Cuadrático Medio (MSE) y fundamentando la optimización continua mediante el método del descenso del gradiente.
+        </div>
+        <div class="hero-actions">
+          <a href="#recursos" class="btn btn-primary">Descargar Entregables</a>
+          <a href="#simulador" class="btn btn-outline">Probar Perceptrón en Vivo</a>
+        </div>
+      </div>
+
+      <aside class="hero-card reveal">
+        <h3>Modelo Matemático Base <span>Rosenblatt (1958)</span></h3>
+        <div class="formula-pill">
+          <small>1. Combinación lineal (suma ponderada)</small>
+          z = w<sub>1</sub>&middot;x<sub>1</sub> + w<sub>2</sub>&middot;x<sub>2</sub> + b
+        </div>
+        <div class="formula-pill">
+          <small>2. Función de activación escalón unitario</small>
+          &#375; = f(z) = 1 si z &ge; 0 ; 0 si z &lt; 0
+        </div>
+        <div class="formula-pill">
+          <small>3. Error Cuadrático Medio (MSE)</small>
+          MSE = (1 / n) &middot; &Sigma; (y<sub>i</sub> &minus; &#375;<sub>i</sub>)&sup2;
+        </div>
+        <div class="metrics-mini">
+          <div class="metric-item">
+            <span>9 Ép.</span>
+            <small>Convergencia AND</small>
+          </div>
+          <div class="metric-item">
+            <span>5 Ép.</span>
+            <small>Convergencia OR</small>
+          </div>
+          <div class="metric-item">
+            <span>0.0000</span>
+            <small>MSE Final</small>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <!-- B. INFORMACIÓN DEL PROYECTO -->
+  <section id="informacion">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Fundamentos Teóricos y Experimentales</span>
+        <h2>Información del Proyecto</h2>
+        <p>
+          El proyecto articula los pilares teóricos de las redes neuronales artificiales con una implementación verificable en Python, un informe científico compilado en LaTeX y una presentación ejecutiva.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-icon">01</div>
+          <h3>Neurona Artificial y Perceptrón</h3>
+          <p>
+            Inspirado en la neurona biológica, el perceptrón integra entradas binarias (0 y 1) mediante pesos sinápticos ajustables y un sesgo (<em>bias</em>), trazando un hiperplano lineal que separa exactamente las clases de las compuertas AND y OR.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">02</div>
+          <h3>Error Cuadrático Medio (MSE)</h3>
+          <p>
+            Cuantifica el promedio de las desviaciones al cuadrado entre la salida esperada de la tabla de verdad y la predicción de la neurona, sirviendo como indicador objetivo de precisión y criterio determinista de parada cuando MSE = 0.
+          </p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon">03</div>
+          <h3>Descenso del Gradiente</h3>
+          <p>
+            Desarrolla la optimización multivariable mediante derivadas parciales (&theta;<sub>nuevo</sub> = &theta;<sub>actual</sub> &minus; &alpha;&nabla;J(&theta;)), distinguiendo con rigor el perceptrón clásico con escalón de las neuronas diferenciables con función sigmoide.
+          </p>
+        </article>
+      </div>
+
+      <!-- Figuras generadas por el experimento -->
+      <div class="figures-grid">
+        <figure class="figure-card reveal">
+          <img src="recursos/imagenes/arquitectura_perceptron.png" alt="Arquitectura del Perceptrón Simple" />
+          <figcaption><strong>Figura 1.</strong> Arquitectura del perceptrón de una neurona: entradas, pesos, suma ponderada y activación escalón.</figcaption>
+        </figure>
+        <figure class="figure-card reveal">
+          <img src="recursos/imagenes/fronteras_decision.png" alt="Fronteras de decisión AND y OR" />
+          <figcaption><strong>Figura 2.</strong> Fronteras de separación lineal aprendidas para las compuertas AND (época 9) y OR (época 5).</figcaption>
+        </figure>
+        <figure class="figure-card reveal">
+          <img src="recursos/imagenes/convergencia_mse.png" alt="Convergencia del MSE y Descenso del Gradiente" />
+          <figcaption><strong>Figura 3.</strong> Evolución experimental del MSE por época y trayectoria de minimización del descenso del gradiente.</figcaption>
+        </figure>
+      </div>
+
+      <!-- Laboratorio Interactivo -->
+      <div id="simulador" class="simulator-box reveal">
+        <div class="sim-controls">
+          <div>
+            <h3 style="margin-bottom: 0.25rem;">Simulador Interactivo del Perceptrón</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">
+              Ejecuta el entrenamiento en tiempo real con los mismos parámetros iniciales de <code>perceptron.py</code> (&eta; = 0.1, semilla = 42).
+            </p>
+          </div>
+          <div class="sim-group">
+            <label for="gateSelect" style="font-weight: 600; font-size: 0.9rem;">Compuerta:</label>
+            <select id="gateSelect">
+              <option value="AND">Compuerta AND (Y)</option>
+              <option value="OR">Compuerta OR (O)</option>
+            </select>
+            <button id="trainBtn" class="btn btn-primary" type="button">Entrenar Modelo</button>
+          </div>
+        </div>
+
+        <div class="sim-grid">
+          <div>
+            <table class="truth-table">
+              <thead>
+                <tr>
+                  <th>x<sub>1</sub></th>
+                  <th>x<sub>2</sub></th>
+                  <th>z = w&middot;x + b</th>
+                  <th>Esperado (y)</th>
+                  <th>Obtenido (&#375;)</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="simTableBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sim-readout">
+            <div>
+              <strong style="color: var(--blue-electric); font-size: 0.85rem; text-transform: uppercase;">Parámetros Aprendidos</strong>
+              <p class="sim-param-line" id="simParams" style="margin-top: 0.35rem;"></p>
+              <p id="simStatus" style="color: var(--emerald-ok); font-weight: 600; font-size: 0.92rem; margin-top: 0.45rem;"></p>
+            </div>
+            <div>
+              <strong style="color: var(--violet-accent); font-size: 0.85rem; text-transform: uppercase;">Prueba Individual de Entradas Binarias</strong>
+              <div class="tester-row">
+                <label for="inputX1">x<sub>1</sub>:</label>
+                <select id="inputX1">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                </select>
+                <label for="inputX2">x<sub>2</sub>:</label>
+                <select id="inputX2">
+                  <option value="0">0</option>
+                  <option value="1">1</option>
+                </select>
+                <span id="manualOutput" style="font-family: Consolas, monospace; color: var(--text-primary); font-size: 0.9rem;"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- C. RECURSOS DESCARGABLES -->
+  <section id="recursos" style="border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Repositorio Local y Entregables</span>
+        <h2>Recursos Descargables</h2>
+        <p>
+          Todos los archivos del proyecto se encuentran organizados mediante rutas relativas locales para su descarga inmediata y verificación académica.
+        </p>
+      </div>
+
+      <div class="downloads-grid">
+        <!-- 1. Documento PDF y LaTeX -->
+        <article class="download-card reveal">
+          <div>
+            <div class="file-meta">
+              <span class="file-ext">PDF + LATEX</span>
+              <span class="file-path">documentos/informe.pdf</span>
+            </div>
+            <h3>1. Documento de Investigación Académica</h3>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 0.4rem;">
+              Informe formal compilado en LaTeX con portada académica, índices, marco teórico (RNA, MSE y descenso del gradiente), ejemplos paso a paso, código fuente y referencias APA 7.
+            </p>
+          </div>
+          <div class="download-actions">
+            <a href="documentos/informe.pdf" download="informe.pdf" class="btn btn-primary">Descargar PDF</a>
+            <a href="documentos/informe.tex" download="informe.tex" class="btn btn-outline">Descargar fuente .TEX</a>
+          </div>
+        </article>
+
+        <!-- 2. Presentación PPTX y PDF -->
+        <article class="download-card reveal">
+          <div>
+            <div class="file-meta">
+              <span class="file-ext">PPTX + PDF</span>
+              <span class="file-path">presentacion/presentacion.pptx</span>
+            </div>
+            <h3>2. Presentación de Diapositivas</h3>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 0.4rem;">
+              Presentación académica visual de 8 diapositivas con diagramas de arquitectura, ecuaciones clave, tablas comparativas de entrenamiento y conclusiones para sustentación.
+            </p>
+          </div>
+          <div class="download-actions">
+            <a href="presentacion/presentacion.pptx" download="presentacion.pptx" class="btn btn-primary">Descargar PowerPoint (.PPTX)</a>
+            <a href="presentacion/presentacion.pdf" download="presentacion.pdf" class="btn btn-outline">Descargar PDF</a>
+          </div>
+        </article>
+
+        <!-- 3. Código Python -->
+        <article class="download-card reveal">
+          <div>
+            <div class="file-meta">
+              <span class="file-ext">PYTHON 3</span>
+              <span class="file-path">codigo/perceptron.py</span>
+            </div>
+            <h3>3. Código Fuente del Perceptrón en Python</h3>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 0.4rem;">
+              Implementación limpia, comentada y reproducible de la clase <code>Perceptron</code> para entrenar y evaluar las compuertas AND y OR con cálculo de MSE por época.
+            </p>
+          </div>
+          <div class="download-actions">
+            <a href="codigo/perceptron.py" download="perceptron.py" class="btn btn-primary">Descargar perceptron.py</a>
+          </div>
+        </article>
+
+        <!-- 4. Código Fuente de la Página Web en ZIP -->
+        <article class="download-card reveal">
+          <div>
+            <div class="file-meta">
+              <span class="file-ext">HTML5 &bull; CSS3 &bull; JS (ZIP)</span>
+              <span class="file-path">recursos/pagina_web_perceptron.zip</span>
+            </div>
+            <h3>4. Código Fuente de la Página Web</h3>
+            <p style="color: var(--text-secondary); font-size: 0.93rem; margin-top: 0.4rem;">
+              Paquete comprimido ZIP con los archivos independientes de la interfaz web (<code>index.html</code>, <code>css/estilos.css</code> y <code>js/script.js</code>) listos para despliegue.
+            </p>
+          </div>
+          <div class="download-actions">
+            <a href="recursos/pagina_web_perceptron.zip" download="pagina_web_perceptron.zip" class="btn btn-primary">Descargar Web (.ZIP)</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="academico">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Ficha Institucional</span>
+        <h2>Información Académica</h2>
+        
+      </div>
+
+      <div class="academic-card reveal">
+        <div class="academic-grid">
+          <div class="field-item">
+            <label>Integrantes</label>
+            <div>
+              Laura Isabel córdoba Idrobo <p></p>
+              Marelby mamian
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label>Universidad</label>
+            <div>
+              Universidad Del Cauca
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label>Carrera</label>
+            <div >
+               licenciatura en matemáticas 
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label>Asignatura</label>
+            <div>
+              Programación 
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label>Docente</label>
+            <div>
+              Esther sofia mamian
+            </div>
+          </div>
+
+          <div class="field-item">
+            <label>Año</label>
+            <div>
+              2026
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p>Proyecto Universitario: Perceptrón Simple y Compuertas Lógicas (AND / OR) &bull; Desarrollado con HTML5, CSS3, JavaScript, Python y LaTeX.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

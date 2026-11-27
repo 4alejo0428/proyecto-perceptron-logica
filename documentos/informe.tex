@@ -1,0 +1,502 @@
+\documentclass[12pt,letterpaper]{article}
+
+% ==============================================================================
+% PAQUETES DE IDIOMA, CODIFICACIÓN Y TIPOGRAFÍA
+% ==============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+% Etiquetas académicas en español (compatibles con TeX Live estándar)
+\renewcommand{\contentsname}{Índice General}
+\renewcommand{\listtablename}{Índice de Tablas}
+\renewcommand{\listfigurename}{Índice de Figuras}
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\figurename}{Figura}
+
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ==============================================================================
+% MÁRGENES, ENCABEZADOS Y PIES DE PÁGINA
+% ==============================================================================
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{fancyhdr}
+\usepackage{setspace}
+\onehalfspacing
+
+% ==============================================================================
+% MATEMÁTICAS, TABLAS, GRÁFICOS Y CÓDIGO FUENTE
+% ==============================================================================
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[dvipsnames,table]{xcolor}
+\usepackage{tcolorbox}
+\usepackage{listings}
+\renewcommand{\lstlistingname}{Código}
+\usepackage{hyperref}
+
+% ==============================================================================
+% CONFIGURACIÓN DE COLORES E HIPERVÍNCULOS
+% ==============================================================================
+\definecolor{NavyPrimary}{HTML}{0F172A}
+\definecolor{BlueAccent}{HTML}{1E3A8A}
+\definecolor{VioletAccent}{HTML}{5B21B6}
+\definecolor{SoftBg}{HTML}{F8FAFC}
+\definecolor{BorderGray}{HTML}{CBD5E1}
+\definecolor{CodeGreen}{HTML}{15803D}
+\definecolor{CodeGray}{HTML}{64748B}
+\definecolor{CodePurple}{HTML}{6D28D9}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=BlueAccent,
+    citecolor=VioletAccent,
+    urlcolor=BlueAccent,
+    pdftitle={Perceptrón Simple y Compuertas Lógicas: Fundamentos Matemáticos e Implementación},
+    pdfauthor={Estudiantes de Ingeniería de Sistemas}
+}
+
+% ==============================================================================
+% ESTILO DE ENCABEZADOS Y PIES DE PÁGINA
+% ==============================================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{CodeGray}{Perceptrón Simple y Compuertas Lógicas (AND / OR)}}
+\fancyhead[R]{\small\textcolor{CodeGray}{Ingeniería de Sistemas}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ==============================================================================
+% CONFIGURACIÓN DE LISTINGS PARA CÓDIGO PYTHON (SOPORTE UTF-8)
+% ==============================================================================
+\lstdefinestyle{pythonstyle}{
+    backgroundcolor=\color{SoftBg},
+    commentstyle=\color{CodeGreen}\itshape,
+    keywordstyle=\color{BlueAccent}\bfseries,
+    numberstyle=\tiny\color{CodeGray},
+    stringstyle=\color{CodePurple},
+    basicstyle=\ttfamily\footnotesize,
+    columns=flexible,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=6pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{BorderGray},
+    inputencoding=utf8,
+    extendedchars=true,
+    literate={á}{{\'a}}1 {é}{{\'e}}1 {í}{{\'i}}1 {ó}{{\'o}}1 {ú}{{\'u}}1
+             {Á}{{\'A}}1 {É}{{\'E}}1 {Í}{{\'I}}1 {Ó}{{\'O}}1 {Ú}{{\'U}}1
+             {ñ}{{\~n}}1 {Ñ}{{\~N}}1 {ü}{{\"u}}1 {Ü}{{\"U}}1
+             {·}{{$\cdot$}}1 {ŷ}{{\^{y}}}1 {∈}{{$\in$}}1 {→}{{$\rightarrow$}}1
+}
+\lstset{style=pythonstyle}
+
+% ==============================================================================
+% CAJAS ACADÉMICAS DESTACADAS
+% ==============================================================================
+\newtcolorbox{cajaacademica}[1]{
+    colback=SoftBg,
+    colframe=BlueAccent,
+    fonttitle=\bfseries,
+    title=#1,
+    boxrule=0.8pt,
+    arc=3pt
+}
+
+\begin{document}
+
+% ==============================================================================
+% PORTADA ACADÉMICA
+% ==============================================================================
+\begin{titlepage}
+    \centering
+    \vspace*{0.5cm}
+    {\Large \textbf{\textcolor{NavyPrimary}{[NOMBRE DE LA UNIVERSIDAD]}}}\\[0.25cm]
+    {\large \textcolor{BlueAccent}{[FACULTAD DE INGENIERÍA]}}\\[0.15cm]
+    {\normalsize Programa de Ingeniería de Sistemas}\\[1.8cm]
+
+    \rule{\linewidth}{1.5pt}\\[0.5cm]
+    {\Huge \textbf{\textcolor{NavyPrimary}{Perceptrón Simple y Aprendizaje de Compuertas Lógicas (AND y OR)}}}\\[0.35cm]
+    {\Large \textcolor{VioletAccent}{Fundamentos de Redes Neuronales Artificiales, Error Cuadrático Medio (MSE), Descenso del Gradiente e Implementación en Python}}\\[0.4cm]
+    \rule{\linewidth}{1.5pt}\\[1.8cm]
+
+    \begin{tcolorbox}[colback=SoftBg, colframe=BorderGray, width=0.88\textwidth, arc=4pt]
+        \centering
+        \renewcommand{\arraystretch}{1.45}
+        \begin{tabular}{p{4.2cm} p{8.2cm}}
+            \textbf{Integrantes:} & [Nombre Completo del Integrante 1] \\
+                                  & [Nombre Completo del Integrante 2] \\
+                                  & [Nombre Completo del Integrante 3] \\
+            \textbf{Docente:}     & [Título y Nombre Completo del Docente] \\
+            \textbf{Asignatura:}  & [Nombre de la Asignatura / Inteligencia Artificial] \\
+            \textbf{Semestre:}    & [Semestre / Período Académico] \\
+            \textbf{Ciudad y Fecha:} & [Ciudad, Departamento], [Mes y Año] \\
+        \end{tabular}
+    \end{tcolorbox}
+
+    \vfill
+    {\small Documento técnico elaborado en \LaTeX{} como soporte académico y experimental del proyecto.}
+\end{titlepage}
+
+% ==============================================================================
+% ÍNDICES
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\listoftables
+\listoffigures
+\newpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% SECCIÓN 1: INTRODUCCIÓN A LAS REDES NEURONALES ARTIFICIALES
+% ==============================================================================
+\section{Introducción a las Redes Neuronales Artificiales}
+
+\subsection{Definición e Inspiración Biológica}
+Las \textbf{Redes Neuronales Artificiales (RNA)} constituyen un paradigma computacional del aprendizaje automático (\textit{Machine Learning}) diseñado para reconocer patrones, aproximar funciones complejas y tomar decisiones a partir de datos empíricos sin necesidad de programar reglas lógicas explícitas para cada caso particular (Haykin, 2009).
+
+Su arquitectura se inspira en el sistema nervioso biológico, específicamente en la estructura y dinámica electroquímica de las neuronas del cerebro humano. En una neurona biológica:
+\begin{itemize}
+    \item Las \textbf{dendritas} reciben señales eléctricas provenientes de otras células nerviosas.
+    \item El \textbf{soma} (cuerpo celular) integra dichas señales y evalúa si el estímulo acumulado supera un umbral bioquímico de excitación.
+    \item Las \textbf{sinapsis} modulan la intensidad con la que cada señal entrante influye sobre la neurona receptora mediante mecanismos de plasticidad sináptica.
+    \item El \textbf{axón} transmite el impulso nervioso resultante hacia otras neuronas cuando la activación supera el umbral.
+\end{itemize}
+
+\subsection{Procesamiento de Información en una Neurona Artificial}
+En el ámbito computacional, el primer modelo matemático de neurona fue propuesto por McCulloch y Pitts (1943). Una neurona artificial procesa información mediante dos operaciones secuenciales fundamentales:
+\begin{enumerate}
+    \item \textbf{Combinación lineal (suma ponderada):} Cada entrada $x_i$ se multiplica por un peso sináptico ajustable $w_i \in \mathbb{R}$ que cuantifica su relevancia relativa, sumándose además un término de sesgo (\textit{bias}) $b \in \mathbb{R}$ que desplaza el umbral de activación:
+    \begin{equation}
+        z = \sum_{i=1}^{m} w_i x_i + b = \mathbf{w}^\top \mathbf{x} + b
+        \label{eq:suma_ponderada}
+    \end{equation}
+    \item \textbf{Transformación mediante función de activación:} El potencial de activación $z$ atraviesa una función $f(\cdot)$ que produce la salida $\hat{y} = f(z)$, introduciendo no linealidad o discretización binaria según el propósito del modelo.
+\end{enumerate}
+
+\subsection{Relación entre la Neurona Artificial y el Perceptrón}
+Mientras que la neurona de McCulloch y Pitts (1943) operaba con pesos fijos diseñados manualmente para evaluar expresiones booleanas, Frank Rosenblatt (1958) introdujo el \textbf{perceptrón}, dotando a la neurona artificial de un \textit{algoritmo de aprendizaje supervisado}. El perceptrón ajusta automáticamente sus pesos $\mathbf{w}$ y su sesgo $b$ a partir de ejemplos etiquetados $\{(\mathbf{x}^{(i)}, y^{(i)})\}_{i=1}^{n}$, encontrando un hiperplano separador $\mathbf{w}^\top \mathbf{x} + b = 0$ siempre que las clases sean linealmente separables (como ocurre en las compuertas lógicas \texttt{AND} y \texttt{OR}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{../recursos/imagenes/arquitectura_perceptron.png}
+    \caption{Arquitectura computacional del perceptrón simple de una sola neurona propuesto por Rosenblatt (1958).}
+    \label{fig:arquitectura}
+\end{figure}
+
+\subsection{Aplicaciones Contemporáneas}
+A partir del bloque fundamental del perceptrón, el apilamiento de múltiples capas dio origen a las redes neuronales profundas (\textit{Deep Learning}) (Goodfellow et al., 2016), ampliamente empleadas en:
+\begin{itemize}
+    \item \textbf{Visión artificial:} Clasificación de imágenes médicas, detección de objetos y conducción autónoma.
+    \item \textbf{Procesamiento del lenguaje natural (PLN):} Traducción automática, análisis de sentimientos y modelos generativos.
+    \item \textbf{Ingeniería y control:} Detección de anomalías en ciberseguridad, mantenimiento predictivo y sistemas de recomendación.
+\end{itemize}
+
+% ==============================================================================
+% SECCIÓN 2: MEAN SQUARED ERROR (MSE)
+% ==============================================================================
+\section{Error Cuadrático Medio (\textit{Mean Squared Error}, MSE)}
+
+\subsection{Definición e Importancia en el Aprendizaje Automático}
+El \textbf{Error Cuadrático Medio} (\textit{Mean Squared Error}, MSE) es una métrica estadística y función de pérdida fundamental que cuantifica el promedio de los cuadrados de las diferencias entre los valores reales esperados ($y_i$) y los valores predichos por un modelo ($\hat{y}_i$) a lo largo de un conjunto de $n$ observaciones (Bishop, 2006).
+
+Su importancia en los modelos de aprendizaje automático radica en cuatro propiedades matemáticas clave:
+\begin{enumerate}
+    \item \textbf{No negatividad:} Al elevar cada residuo al cuadrado, se garantiza que $\text{MSE} \ge 0$, evitando que errores positivos y negativos se cancelen entre sí.
+    \item \textbf{Penalización cuadrática:} Los errores de mayor magnitud reciben un peso cuadráticamente superior, incentivando al algoritmo a corregir desviaciones severas.
+    \item \textbf{Suavidad y diferenciabilidad:} Como función de $\hat{y}_i$, es continua y infinitamente diferenciable ($C^\infty$), lo que permite aplicar métodos de optimización basados en derivadas.
+    \item \textbf{Interpretabilidad directa:} Un valor de $\text{MSE} = 0$ indica que todas las predicciones coinciden exactamente con las salidas esperadas.
+\end{enumerate}
+
+\subsection{Formulación Matemática y Explicación de Variables}
+La expresión general del Error Cuadrático Medio para un conjunto de $n$ patrones de evaluación se define como:
+\begin{equation}
+    \text{MSE} = \frac{1}{n} \sum_{i=1}^{n} \left(y_i - \hat{y}_i\right)^2
+    \label{eq:mse}
+\end{equation}
+donde cada componente posee el siguiente significado formal:
+\begin{itemize}
+    \item $n \in \mathbb{Z}^+$: Número total de muestras o patrones evaluados (en el caso de una tabla de verdad de dos entradas binarias, $n = 4$).
+    \item $i \in \{1, 2, \dots, n\}$: Índice que identifica cada patrón de entrada $\mathbf{x}^{(i)} = (x_{i1}, x_{i2})$.
+    \item $y_i$: Valor real o salida esperada definida por la tabla de verdad de la compuerta lógica.
+    \item $\hat{y}_i$: Valor predicho por el modelo neuronal para la entrada $\mathbf{x}^{(i)}$.
+    \item $e_i = y_i - \hat{y}_i$: Error residual individual en la $i$-ésima observación.
+    \item $(y_i - \hat{y}_i)^2$: Error cuadrático individual, siempre mayor o igual que cero.
+\end{itemize}
+
+\subsection{Ejemplo Numérico Paso a Paso}
+Para ilustrar el cálculo exacto del MSE en nuestro experimento con la compuerta lógica \texttt{AND} ($n = 4$), consideremos dos instantes reales del proceso de entrenamiento ejecutado en Python:
+
+\paragraph{Caso A: Época 4 (modelo aún en proceso de ajuste).}
+Al finalizar la época 4, el perceptrón posee los parámetros $w_1 = 0.2394$, $w_2 = -0.0750$ y $b = -0.1250$. Al evaluar las cuatro combinaciones binarias:
+\begin{itemize}
+    \item Patrón 1 $(0,0)$: $z_1 = -0.1250 < 0 \Rightarrow \hat{y}_1 = 0$, esperado $y_1 = 0 \Rightarrow (0 - 0)^2 = 0$.
+    \item Patrón 2 $(0,1)$: $z_2 = -0.2000 < 0 \Rightarrow \hat{y}_2 = 0$, esperado $y_2 = 0 \Rightarrow (0 - 0)^2 = 0$.
+    \item Patrón 3 $(1,0)$: $z_3 = +0.1144 \ge 0 \Rightarrow \hat{y}_3 = 1$, esperado $y_3 = 0 \Rightarrow (0 - 1)^2 = 1$.
+    \item Patrón 4 $(1,1)$: $z_4 = +0.0394 \ge 0 \Rightarrow \hat{y}_4 = 1$, esperado $y_4 = 1 \Rightarrow (1 - 1)^2 = 0$.
+\end{itemize}
+Sustituyendo en la Ecuación~\eqref{eq:mse}:
+\begin{equation}
+    \text{MSE}_{\text{Época 4}} = \frac{1}{4}\left[(0 - 0)^2 + (0 - 0)^2 + (0 - 1)^2 + (1 - 1)^2\right] = \frac{0 + 0 + 1 + 0}{4} = \frac{1}{4} = 0.2500
+\end{equation}
+
+\paragraph{Caso B: Época 9 (convergencia alcanzada).}
+Tras ajustar los pesos hasta $w_1 = 0.2394$, $w_2 = 0.1250$ y $b = -0.3250$, las predicciones obtenidas son $\hat{\mathbf{y}} = [0, 0, 0, 1]$, idénticas a $\mathbf{y} = [0, 0, 0, 1]$:
+\begin{equation}
+    \text{MSE}_{\text{Época 9}} = \frac{1}{4}\left[(0 - 0)^2 + (0 - 0)^2 + (0 - 0)^2 + (1 - 1)^2\right] = \frac{0}{4} = 0.0000
+\end{equation}
+
+\subsection{Interpretación y Relación con la Evaluación de Redes Neuronales}
+Un $\text{MSE} = 0.2500$ en clasificación binaria con $n=4$ indica que el $25\%$ de los patrones de la tabla de verdad presentan discrepancia respecto a la salida esperada, mientras que $\text{MSE} = 0.0000$ demuestra una separación lineal perfecta sin errores de clasificación. En arquitecturas neuronales diferenciables, el MSE actúa directamente como la \textbf{función de costo} $J(\boldsymbol{\theta})$ que guía la optimización de los parámetros internos; en el perceptrón clásico con función escalón, el MSE cumple el rol de métrica objetiva externa de desempeño y criterio determinista de parada.
+
+% ==============================================================================
+% SECCIÓN 3: MÉTODO DEL DESCENSO DEL GRADIENTE
+% ==============================================================================
+\section{Método del Descenso del Gradiente}
+
+\subsection{Concepto de Optimización y Función de Costo}
+En matemáticas aplicadas y aprendizaje automático, entrenar un modelo paramétrico equivale a resolver un problema de \textbf{optimización sin restricciones}: hallar un vector de parámetros $\boldsymbol{\theta}^* \in \mathbb{R}^d$ que minimice una \textbf{función de costo o pérdida} escalar $J: \mathbb{R}^d \to \mathbb{R}$ (Nocedal \& Wright, 2006):
+\begin{equation}
+    \boldsymbol{\theta}^* = \arg\min_{\boldsymbol{\theta} \in \mathbb{R}^d} J(\boldsymbol{\theta})
+    \label{eq:optimizacion}
+\end{equation}
+Para una neurona artificial con $m$ entradas, el vector de parámetros agrupa tanto los pesos sinápticos como el sesgo:
+\begin{equation}
+    \boldsymbol{\theta} = \begin{bmatrix} w_1 & w_2 & \cdots & w_m & b \end{bmatrix}^\top \in \mathbb{R}^{m+1}
+\end{equation}
+La función de costo $J(\boldsymbol{\theta})$ mide la discrepancia global entre las predicciones del modelo y las etiquetas reales sobre todo el conjunto de entrenamiento.
+
+\subsection{Fundamentos Matemáticos: Derivadas Parciales y Gradiente}
+Cuando la función de costo $J(\boldsymbol{\theta})$ es diferenciable respecto a cada uno de sus parámetros, su variación local ante pequeñas perturbaciones en el espacio de parámetros $\mathbb{R}^d$ se analiza mediante el cálculo diferencial multivariable.
+
+\begin{itemize}
+    \item \textbf{Derivada ordinaria:} Para una función univariable $g: \mathbb{R} \to \mathbb{R}$, la derivada $g'(\theta) = \lim_{h \to 0} \frac{g(\theta + h) - g(\theta)}{h}$ mide la tasa instantánea de cambio y la pendiente de la recta tangente.
+    \item \textbf{Derivada parcial:} Para $J(\theta_1, \dots, \theta_d)$, la derivada parcial respecto a $\theta_j$ mide la sensibilidad del costo cuando varía únicamente $\theta_j$ manteniendo constantes las demás coordenadas:
+    \begin{equation}
+        \frac{\partial J(\boldsymbol{\theta})}{\partial \theta_j} = \lim_{h \to 0} \frac{J(\theta_1, \dots, \theta_j + h, \dots, \theta_d) - J(\theta_1, \dots, \theta_j, \dots, \theta_d)}{h}
+    \end{equation}
+    \item \textbf{Vector gradiente:} El gradiente de $J$ en el punto $\boldsymbol{\theta}$, denotado $\nabla J(\boldsymbol{\theta})$, es el campo vectorial formado por todas sus derivadas parciales de primer orden:
+    \begin{equation}
+        \nabla J(\boldsymbol{\theta}) = \begin{bmatrix}
+            \dfrac{\partial J(\boldsymbol{\theta})}{\partial w_1} &
+            \dfrac{\partial J(\boldsymbol{\theta})}{\partial w_2} &
+            \cdots &
+            \dfrac{\partial J(\boldsymbol{\theta})}{\partial w_m} &
+            \dfrac{\partial J(\boldsymbol{\theta})}{\partial b}
+        \end{bmatrix}^\top \in \mathbb{R}^{m+1}
+        \label{eq:gradiente}
+    \end{equation}
+\end{itemize}
+
+\paragraph{Demostración de la dirección de máximo descenso.}
+Sea $\mathbf{u} \in \mathbb{R}^d$ un vector unitario ($\|\mathbf{u}\|_2 = 1$) que define una dirección de desplazamiento desde $\boldsymbol{\theta}$ con paso pequeño $\epsilon > 0$. Por el teorema de Taylor de primer orden:
+\begin{equation}
+    J(\boldsymbol{\theta} + \epsilon \mathbf{u}) = J(\boldsymbol{\theta}) + \epsilon \, \nabla J(\boldsymbol{\theta})^\top \mathbf{u} + \mathcal{O}(\epsilon^2)
+\end{equation}
+La derivada direccional de $J$ en la dirección $\mathbf{u}$ es $D_{\mathbf{u}} J(\boldsymbol{\theta}) = \nabla J(\boldsymbol{\theta})^\top \mathbf{u}$. Aplicando la desigualdad de Cauchy-Schwarz:
+\begin{equation}
+    -\|\nabla J(\boldsymbol{\theta})\|_2 \|\mathbf{u}\|_2 \le \nabla J(\boldsymbol{\theta})^\top \mathbf{u} \le \|\nabla J(\boldsymbol{\theta})\|_2 \|\mathbf{u}\|_2
+\end{equation}
+Como $\|\mathbf{u}\|_2 = 1$, el mínimo valor posible de la derivada direccional se alcanza exactamente cuando $\mathbf{u}$ apunta en sentido opuesto al gradiente:
+\begin{equation}
+    \mathbf{u}^* = -\frac{\nabla J(\boldsymbol{\theta})}{\|\nabla J(\boldsymbol{\theta})\|_2}
+\end{equation}
+Esto demuestra rigurosamente que $+\nabla J(\boldsymbol{\theta})$ señala la dirección de máximo crecimiento local de la superficie de error, mientras que $-\nabla J(\boldsymbol{\theta})$ señala la dirección de máximo decrecimiento.
+
+\subsection{Regla General de Actualización y Tasa de Aprendizaje}
+El \textbf{descenso del gradiente} (\textit{Gradient Descent}) es un método iterativo de primer orden que actualiza los parámetros desplazándolos en dirección contraria al gradiente:
+\begin{equation}
+    \boldsymbol{\theta}_{\text{nuevo}} = \boldsymbol{\theta}_{\text{actual}} - \alpha \nabla J(\boldsymbol{\theta})
+    \label{eq:descenso_gradiente}
+\end{equation}
+donde:
+\begin{itemize}
+    \item $\boldsymbol{\theta}_{\text{actual}}$: Vector de parámetros en la iteración $t$.
+    \item $\boldsymbol{\theta}_{\text{nuevo}}$: Vector de parámetros actualizado para la iteración $t+1$.
+    \item $\nabla J(\boldsymbol{\theta})$: Gradiente de la función de costo evaluado en $\boldsymbol{\theta}_{\text{actual}}$.
+    \item $\alpha > 0$: \textbf{Tasa de aprendizaje} (\textit{learning rate}), hiperparámetro escalar positivo que controla la longitud del paso en la dirección $-\nabla J(\boldsymbol{\theta})$.
+\end{itemize}
+
+Desglosando la Ecuación~\eqref{eq:descenso_gradiente} componente por componente para pesos y sesgo:
+\begin{align}
+    w_{j,\text{nuevo}} &= w_{j,\text{actual}} - \alpha \frac{\partial J(\mathbf{w}, b)}{\partial w_j}, \quad j = 1, \dots, m \label{eq:act_w} \\
+    b_{\text{nuevo}} &= b_{\text{actual}} - \alpha \frac{\partial J(\mathbf{w}, b)}{\partial b} \label{eq:act_b}
+\end{align}
+
+\subsection{Relación entre el MSE, el Descenso del Gradiente y el Perceptrón Clásico}
+\begin{cajaacademica}{Distinción Metodológica Fundamental}
+No deben confundirse dos enfoques históricamente relacionados pero matemáticamente distintos:
+\begin{enumerate}
+    \item \textbf{Perceptrón Clásico de Rosenblatt (1958):} Emplea la función de activación escalón unitario $f(z) = \mathbb{I}(z \ge 0)$, cuya derivada es cero en todo $\mathbb{R}\setminus\{0\}$ y no existe en $z = 0$. Debido a esta no diferenciabilidad, no puede entrenarse mediante descenso del gradiente sobre el MSE; en su lugar, utiliza la regla heurística de corrección de errores $w_j \leftarrow w_j + \eta (y_i - \hat{y}_i) x_{ij}$.
+    \item \textbf{Neurona Diferenciable entrenada con Descenso del Gradiente:} Sustituye el escalón por una función suave y derivable, como la \textbf{función sigmoide logística} $\sigma(z) = \frac{1}{1 + e^{-z}}$, permitiendo calcular analíticamente $\nabla \text{MSE}(\boldsymbol{\theta})$.
+\end{enumerate}
+\end{cajaacademica}
+
+Si definimos la función de costo como el Error Cuadrático Medio $J(\mathbf{w}, b) = \frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2$ con $\hat{y}_i = \sigma(z_i)$ y $z_i = \sum_{j=1}^{m} w_j x_{ij} + b$, aplicando la regla de la cadena y sabiendo que $\sigma'(z_i) = \sigma(z_i)(1 - \sigma(z_i)) = \hat{y}_i(1 - \hat{y}_i)$, se obtienen las derivadas parciales exactas:
+\begin{align}
+    \frac{\partial J}{\partial w_j} &= \frac{1}{n} \sum_{i=1}^{n} 2(y_i - \hat{y}_i) \left(-\frac{\partial \hat{y}_i}{\partial z_i}\right) \frac{\partial z_i}{\partial w_j}
+    = -\frac{2}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)\,\hat{y}_i(1 - \hat{y}_i)\,x_{ij} \label{eq:grad_mse_w} \\
+    \frac{\partial J}{\partial b} &= -\frac{2}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)\,\hat{y}_i(1 - \hat{y}_i) \label{eq:grad_mse_b}
+\end{align}
+
+\subsection{Convergencia e Impacto de la Tasa de Aprendizaje ($\alpha$)}
+Desde el análisis numérico (Nocedal \& Wright, 2006), si $J$ es diferenciable y su gradiente es Lipschitz continuo con constante $L > 0$ (es decir, $\|\nabla J(\mathbf{u}) - \nabla J(\mathbf{v})\|_2 \le L \|\mathbf{u} - \mathbf{v}\|_2$), el descenso del gradiente garantiza un decrecimiento monótono $J(\boldsymbol{\theta}_{t+1}) \le J(\boldsymbol{\theta}_t)$ siempre que:
+\begin{equation}
+    0 < \alpha < \frac{2}{L}
+\end{equation}
+Cuando $\nabla J(\boldsymbol{\theta}^*) = \mathbf{0}$, el algoritmo alcanza un punto estacionario (mínimo global si $J$ es convexa, o mínimo local / punto de silla en superficies no convexas). La elección inadecuada de $\alpha$ provoca tres escenarios críticos:
+\begin{itemize}
+    \item \textbf{Tasa de aprendizaje demasiado pequeña ($\alpha \ll 1/L$):} Los desplazamientos $\|\boldsymbol{\theta}_{t+1} - \boldsymbol{\theta}_t\|$ son infinitesimales, requiriendo un número excesivo de iteraciones y elevando el costo computacional.
+    \item \textbf{Tasa de aprendizaje demasiado grande ($\alpha > 2/L$):} El paso sobrepasa el valle del mínimo (\textit{overshooting}), produciendo oscilaciones crecientes alrededor del óptimo o divergencia numérica ($\lim_{t \to \infty} J(\boldsymbol{\theta}_t) = +\infty$).
+    \item \textbf{Tasa de aprendizaje adecuada ($\alpha \approx 1/L$):} Proporciona una reducción rápida, estable y monótona del error hacia la convergencia.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../recursos/imagenes/convergencia_mse.png}
+    \caption{Izquierda: evolución experimental del MSE del perceptrón en Python para las compuertas AND y OR. Derecha: trayectoria iterativa de minimización mediante descenso del gradiente.}
+    \label{fig:convergencia}
+\end{figure}
+
+\subsection{Ejemplo Numérico Paso a Paso del Descenso del Gradiente}
+Consideremos una neurona con activación sigmoide $\sigma(z) = \frac{1}{1+e^{-z}}$ evaluada sobre el patrón de entrenamiento $\mathbf{x} = (x_1, x_2) = (1, 1)$ con etiqueta esperada $y = 1$ (caso positivo de la compuerta \texttt{AND}). Supongamos los parámetros iniciales $w_1^{(0)} = 0.2000$, $w_2^{(0)} = 0.1000$, $b^{(0)} = -0.3000$ y una tasa de aprendizaje $\alpha = 0.5$:
+
+\begin{enumerate}
+    \item \textbf{Propagación hacia adelante (\textit{Forward pass}):}
+    \begin{equation}
+        z^{(0)} = w_1^{(0)} x_1 + w_2^{(0)} x_2 + b^{(0)} = (0.2000)(1) + (0.1000)(1) - 0.3000 = 0.0000
+    \end{equation}
+    \begin{equation}
+        \hat{y}^{(0)} = \sigma(0.0000) = \frac{1}{1 + e^{0}} = 0.5000
+    \end{equation}
+    \item \textbf{Cálculo del costo inicial ($n=1$):}
+    \begin{equation}
+        J(\boldsymbol{\theta}^{(0)}) = \left(y - \hat{y}^{(0)}\right)^2 = (1 - 0.5000)^2 = 0.2500
+    \end{equation}
+    \item \textbf{Cálculo de las derivadas parciales del gradiente:}
+    Dado que $\sigma'(0.0000) = 0.5000 \times (1 - 0.5000) = 0.2500$:
+    \begin{align}
+        \frac{\partial J}{\partial w_1} &= -2(y - \hat{y}^{(0)})\,\hat{y}^{(0)}(1 - \hat{y}^{(0)})\,x_1 = -2(1 - 0.5000)(0.2500)(1) = -0.2500 \\
+        \frac{\partial J}{\partial w_2} &= -2(1 - 0.5000)(0.2500)(1) = -0.2500 \\
+        \frac{\partial J}{\partial b}   &= -2(1 - 0.5000)(0.2500) = -0.2500
+    \end{align}
+    Por tanto, el vector gradiente es $\nabla J(\boldsymbol{\theta}^{(0)}) = [-0.2500, -0.2500, -0.2500]^\top$.
+    \item \textbf{Actualización de los parámetros ($\boldsymbol{\theta}^{(1)} = \boldsymbol{\theta}^{(0)} - \alpha \nabla J(\boldsymbol{\theta}^{(0)})$):}
+    \begin{align}
+        w_1^{(1)} &= 0.2000 - (0.5)(-0.2500) = 0.2000 + 0.1250 = 0.3250 \\
+        w_2^{(1)} &= 0.1000 - (0.5)(-0.2500) = 0.1000 + 0.1250 = 0.2250 \\
+        b^{(1)}   &= -0.3000 - (0.5)(-0.2500) = -0.3000 + 0.1250 = -0.1750
+    \end{align}
+    \item \textbf{Verificación de reducción del error:}
+    Con los nuevos parámetros, $z^{(1)} = 0.3250 + 0.2250 - 0.1750 = +0.3750$, lo que produce $\hat{y}^{(1)} = \sigma(0.3750) \approx 0.5927$ y un nuevo costo:
+    \begin{equation}
+        J(\boldsymbol{\theta}^{(1)}) = (1 - 0.5927)^2 \approx 0.1659 < 0.2500
+    \end{equation}
+    Se verifica analíticamente que un solo paso en la dirección $-\nabla J(\boldsymbol{\theta}^{(0)})$ redujo el error cuadrático en un $33.64\%$.
+\end{enumerate}
+
+% ==============================================================================
+% SECCIÓN 4: RESULTADOS EXPERIMENTALES Y CÓDIGO DEL PERCEPTRÓN
+% ==============================================================================
+\section{Resultados Experimentales y Código del Perceptrón}
+
+\subsection{Síntesis de Resultados Experimentales (Compuertas AND y OR)}
+Al ejecutar el programa \texttt{perceptron.py} con tasa de aprendizaje $\eta = 0.1$ y parámetros iniciales $w_1^{(0)} = 0.1394$, $w_2^{(0)} = -0.4750$ y $b^{(0)} = -0.2250$, el modelo alcanzó convergencia exacta ($\text{MSE} = 0.0000$) en ambas compuertas lógicas, tal como se resume en la Tabla~\ref{tab:resultados_comparativos} y se visualiza geométricamente en la Figura~\ref{fig:fronteras}.
+
+\begin{table}[H]
+    \centering
+    \caption{Parámetros finales aprendidos y métricas de convergencia del perceptrón para AND y OR.}
+    \label{tab:resultados_comparativos}
+    \renewcommand{\arraystretch}{1.25}
+    \begin{tabular}{lccccc}
+        \toprule
+        \textbf{Compuerta} & \textbf{Época Convergencia} & \textbf{Peso $w_1$} & \textbf{Peso $w_2$} & \textbf{Sesgo $b$} & \textbf{MSE Final} \\
+        \midrule
+        \texttt{AND (Y)} & Época 9 & $+0.2394$ & $+0.1250$ & $-0.3250$ & $0.0000$ \\
+        \texttt{OR (O)}  & Época 5 & $+0.2394$ & $+0.0250$ & $-0.0250$ & $0.0000$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \caption{Comparación de salidas esperadas ($y$) y salidas obtenidas ($\hat{y}$) tras el entrenamiento.}
+    \label{tab:tablas_verdad}
+    \renewcommand{\arraystretch}{1.2}
+    \begin{tabular}{cc|ccc|ccc}
+        \toprule
+        \multicolumn{2}{c|}{\textbf{Entradas}} & \multicolumn{3}{c|}{\textbf{Compuerta AND (Y)}} & \multicolumn{3}{c}{\textbf{Compuerta OR (O)}} \\
+        $x_1$ & $x_2$ & $z_{\text{AND}}$ & Esperado ($y$) & Obtenido ($\hat{y}$) & $z_{\text{OR}}$ & Esperado ($y$) & Obtenido ($\hat{y}$) \\
+        \midrule
+        $0$ & $0$ & $-0.3250$ & $0$ & $0$ & $-0.0250$ & $0$ & $0$ \\
+        $0$ & $1$ & $-0.2000$ & $0$ & $0$ & $+0.0000$ & $1$ & $1$ \\
+        $1$ & $0$ & $-0.0856$ & $0$ & $0$ & $+0.2144$ & $1$ & $1$ \\
+        $1$ & $1$ & $+0.0394$ & $1$ & $1$ & $+0.2394$ & $1$ & $1$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.96\textwidth]{../recursos/imagenes/fronteras_decision.png}
+    \caption{Hiperplanos (rectas) de separación lineal aprendidos por el perceptrón para las compuertas lógicas AND y OR.}
+    \label{fig:fronteras}
+\end{figure}
+
+\subsection{Explicación del Programa en Python}
+El archivo \texttt{codigo/perceptron.py} implementa la clase \texttt{Perceptron} orientada a objetos sin dependencias externas, estructurada en los siguientes métodos:
+\begin{itemize}
+    \item \texttt{\_\_init\_\_}: Inicializa los pesos sinápticos $[w_1, w_2]$ y el sesgo $b$ con valores pseudoaleatorios pequeños reproducibles mediante semilla fija.
+    \item \texttt{suma\_ponderada}: Evalúa $z = w_1 x_1 + w_2 x_2 + b$.
+    \item \texttt{funcion\_activacion}: Aplica el escalón unitario de Heaviside ($1$ si $z \ge 0$, $0$ en caso contrario).
+    \item \texttt{entrenar}: Recorre las épocas de entrenamiento, ajusta los parámetros mediante la regla de Rosenblatt cuando $y_i - \hat{y}_i \neq 0$, calcula el MSE por época y detiene la ejecución tan pronto como $\text{MSE} = 0.0$.
+    \item \texttt{evaluar\_compuerta}: Entrena el modelo para cada compuerta lógica, imprime los parámetros finales, compara las cuatro combinaciones binarias y reporta el MSE final.
+\end{itemize}
+
+\subsection{Código Fuente Completo (\texttt{perceptron.py})}
+A continuación se presenta el código fuente exacto incluido en el archivo \texttt{codigo/perceptron.py}:
+
+\lstinputlisting[language=Python, caption={Implementación completa del perceptrón simple en Python (\texttt{codigo/perceptron.py}).}]{../codigo/perceptron.py}
+
+% ==============================================================================
+% REFERENCIAS BIBLIOGRÁFICAS (APA 7)
+% ==============================================================================
+\newpage
+\section{Referencias Bibliográficas}
+
+\begingroup
+\setlength{\parindent}{-0.5in}
+\setlength{\leftskip}{0.5in}
+\setlength{\parskip}{6pt}
+
+Bishop, C. M. (2006). \textit{Pattern Recognition and Machine Learning}. Springer.
+
+Goodfellow, I., Bengio, Y., \& Courville, A. (2016). \textit{Deep Learning}. MIT Press.
+
+Haykin, S. (2009). \textit{Neural Networks and Learning Machines} (3rd ed.). Pearson Education.
+
+McCulloch, W. S., \& Pitts, W. (1943). A logical calculus of the ideas immanent in nervous activity. \textit{The Bulletin of Mathematical Biophysics}, 5(4), 115--133.
+
+Nocedal, J., \& Wright, S. J. (2006). \textit{Numerical Optimization} (2nd ed.). Springer.
+
+Rosenblatt, F. (1958). The perceptron: A probabilistic model for information storage and organization in the brain. \textit{Psychological Review}, 65(6), 386--408.
+
+Rumelhart, D. E., Hinton, G. E., \& Williams, R. J. (1986). Learning representations by back-propagating errors. \textit{Nature}, 323(6088), 533--536.
+
+\endgroup
+
+\end{document}
