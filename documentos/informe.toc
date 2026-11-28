@@ -1,3 +1,4 @@
+\babel@toc {spanish}{}\relax 
 \contentsline {section}{\numberline {1}Introducción a las Redes Neuronales Artificiales}{1}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Definición e Inspiración Biológica}{1}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Procesamiento de Información en una Neurona Artificial}{1}{subsection.1.2}%
