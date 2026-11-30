@@ -6,7 +6,7 @@ Descripción:
     (modelo de Rosenblatt, 1958) capaz de aprender las tablas de verdad de las
     compuertas lógicas linealmente separables AND (Y) y OR (O).
 
-Nota metodológica:
+Nota:
     - Este programa implementa el PERCEPTRÓN CLÁSICO con función de activación
       escalón unitario (Heaviside) y la regla de aprendizaje de Rosenblatt:
           w_i(nuevo) = w_i(actual) + eta * (y - y_pred) * x_i

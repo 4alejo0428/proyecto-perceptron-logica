@@ -1,3 +1,3 @@
 \babel@toc {spanish}{}\relax 
-\contentsline {table}{\numberline {1}{\ignorespaces Parámetros finales aprendidos y métricas de convergencia del perceptrón para AND y OR.}}{10}{table.1}%
-\contentsline {table}{\numberline {2}{\ignorespaces Comparación de salidas esperadas ($y$) y salidas obtenidas ($\hat {y}$) tras el entrenamiento.}}{10}{table.2}%
+\contentsline {table}{\numberline {1}{\ignorespaces Tablas de verdad para las compuertas lógicas AND y OR.}}{4}{table.caption.5}%
+\contentsline {table}{\numberline {2}{\ignorespaces Verificación numérica del perceptrón entrenado para la compuerta AND.}}{4}{table.caption.6}%

@@ -2,25 +2,13 @@
 \contentsline {section}{\numberline {1}Introducción a las Redes Neuronales Artificiales}{1}{section.1}%
 \contentsline {subsection}{\numberline {1.1}Definición e Inspiración Biológica}{1}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Procesamiento de Información en una Neurona Artificial}{1}{subsection.1.2}%
-\contentsline {subsection}{\numberline {1.3}Relación entre la Neurona Artificial y el Perceptrón}{2}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.3}Relación entre la Neurona Artificial y el Perceptrón}{1}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}Aplicaciones Contemporáneas}{2}{subsection.1.4}%
-\contentsline {section}{\numberline {2}Error Cuadrático Medio (\textit {Mean Squared Error}, MSE)}{3}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Definición e Importancia en el Aprendizaje Automático}{3}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}Formulación Matemática y Explicación de Variables}{3}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}Ejemplo Numérico Paso a Paso}{4}{subsection.2.3}%
-\contentsline {paragraph}{Caso A: Época 4 (modelo aún en proceso de ajuste).}{4}{section*.4}%
-\contentsline {paragraph}{Caso B: Época 9 (convergencia alcanzada).}{4}{section*.5}%
-\contentsline {subsection}{\numberline {2.4}Interpretación y Relación con la Evaluación de Redes Neuronales}{4}{subsection.2.4}%
-\contentsline {section}{\numberline {3}Método del Descenso del Gradiente}{5}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Concepto de Optimización y Función de Costo}{5}{subsection.3.1}%
-\contentsline {subsection}{\numberline {3.2}Fundamentos Matemáticos: Derivadas Parciales y Gradiente}{5}{subsection.3.2}%
-\contentsline {paragraph}{Demostración de la dirección de máximo descenso.}{6}{section*.6}%
-\contentsline {subsection}{\numberline {3.3}Regla General de Actualización y Tasa de Aprendizaje}{6}{subsection.3.3}%
-\contentsline {subsection}{\numberline {3.4}Relación entre el MSE, el Descenso del Gradiente y el Perceptrón Clásico}{7}{subsection.3.4}%
-\contentsline {subsection}{\numberline {3.5}Convergencia e Impacto de la Tasa de Aprendizaje ($\alpha $)}{7}{subsection.3.5}%
-\contentsline {subsection}{\numberline {3.6}Ejemplo Numérico Paso a Paso del Descenso del Gradiente}{8}{subsection.3.6}%
-\contentsline {section}{\numberline {4}Resultados Experimentales y Código del Perceptrón}{9}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Síntesis de Resultados Experimentales (Compuertas AND y OR)}{9}{subsection.4.1}%
-\contentsline {subsection}{\numberline {4.2}Explicación del Programa en Python}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}Código Fuente Completo (\texttt {perceptron.py})}{11}{subsection.4.3}%
-\contentsline {section}{\numberline {5}Referencias Bibliográficas}{19}{section.5}%
+\contentsline {section}{\numberline {2}Error Cuadrático Medio (MSE) y Función de Pérdida}{2}{section.2}%
+\contentsline {section}{\numberline {3}Optimización mediante Descenso del Gradiente}{3}{section.3}%
+\contentsline {section}{\numberline {4}Modelo Matemático del Perceptrón y Compuertas Lógicas}{4}{section.4}%
+\contentsline {subsection}{\numberline {4.1}Tablas de Verdad de las Compuertas AND y OR}{4}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}Resultados Experimentales Paso a Paso}{4}{subsection.4.2}%
+\contentsline {section}{\numberline {5}Implementación Computacional en Python}{5}{section.5}%
+\contentsline {section}{\numberline {6}Conclusiones}{7}{section.6}%
+\contentsline {section}{Referencias}{8}{section*.9}%
