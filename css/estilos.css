@@ -172,13 +172,6 @@ section {
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.hero-grid {
-  display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  gap: 2.5rem;
-  align-items: center;
-}
-
 .hero-badge {
   display: inline-flex;
   align-items: center;

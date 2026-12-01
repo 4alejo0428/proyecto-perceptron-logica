@@ -1,8 +1,7 @@
 // =========================================================
-// NeuroLogic • Perceptrón IA (js/script.js)
+// NeuroLogic • Programación (js/script.js)
 // =========================================================
 
-// Pesos iniciales exactos de perceptron.py con random.seed(42) y uniform(-0.5, 0.5)
 const PESOS_INICIALES = {
   w1: 0.13942679845788375,
   w2: -0.47498924477733306,
@@ -27,6 +26,25 @@ const COMPUERTAS = {
   ]
 };
 
+// Galería de gráficas intercambiables
+const GALERIA_IMAGENES = [
+  {
+    src: 'recursos/imagenes/arquitectura_perceptron.png',
+    alt: 'Arquitectura del Perceptrón Simple',
+    caption: '<strong>Figura 1.</strong> Esquema estructural de entradas, pesos y salida del modelo implementado en Python.'
+  },
+  {
+    src: 'recursos/imagenes/fronteras_decision.png',
+    alt: 'Fronteras de decisión AND y OR',
+    caption: '<strong>Figura 2.</strong> Fronteras de separación lineal obtenidas para las compuertas AND (época 9) y OR (época 5).'
+  },
+  {
+    src: 'recursos/imagenes/convergencia_mse.png',
+    alt: 'Convergencia del Error Cuadrático Medio',
+    caption: '<strong>Figura 3.</strong> Evolución del Error Cuadrático Medio (MSE) por época durante el entrenamiento.'
+  }
+];
+
 let w1 = PESOS_INICIALES.w1;
 let w2 = PESOS_INICIALES.w2;
 let b = PESOS_INICIALES.b;
@@ -36,34 +54,9 @@ const esperar = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const formatearSigno = (num) => (num >= 0 ? `+${num.toFixed(4)}` : num.toFixed(4));
 const activacionEscalon = (z) => (z >= 0 ? 1 : 0);
 
-// Renderiza tabla de verdad, pesos aprendidos y estado
-function actualizarInterfaz(datos, epoca, mse, finalizado = true) {
-  const tbody = document.getElementById('simTableBody');
+function actualizarInterfaz(epoca, mse, finalizado = true) {
   const paramsEl = document.getElementById('simParams');
   const statusEl = document.getElementById('simStatus');
-
-  if (tbody) {
-    tbody.innerHTML = datos
-      .map((fila) => {
-        const z = w1 * fila.x1 + w2 * fila.x2 + b;
-        const yHat = activacionEscalon(z);
-        const correcto = yHat === fila.y;
-
-        return `
-          <tr>
-            <td>${fila.x1}</td>
-            <td>${fila.x2}</td>
-            <td>${formatearSigno(z)}</td>
-            <td>${fila.y}</td>
-            <td><strong>${yHat}</strong></td>
-            <td style="color: ${correcto ? 'var(--emerald-ok, #10b981)' : '#f59e0b'}; font-weight: 700;">
-              ${correcto ? 'CORRECTO' : 'AJUSTANDO'}
-            </td>
-          </tr>
-        `;
-      })
-      .join('');
-  }
 
   if (paramsEl) {
     paramsEl.textContent = `w1 = ${formatearSigno(w1)} | w2 = ${formatearSigno(w2)} | b = ${formatearSigno(b)}`;
@@ -78,7 +71,6 @@ function actualizarInterfaz(datos, epoca, mse, finalizado = true) {
   calcularPruebaIndividual();
 }
 
-// Entrena el perceptrón con pausa visual por época
 async function entrenarModelo(animar = true) {
   if (entrenando) return;
   entrenando = true;
@@ -93,7 +85,6 @@ async function entrenarModelo(animar = true) {
     trainBtn.textContent = 'Entrenando...';
   }
 
-  // Reiniciar a los valores iniciales de la semilla 42
   w1 = PESOS_INICIALES.w1;
   w2 = PESOS_INICIALES.w2;
   b = PESOS_INICIALES.b;
@@ -122,7 +113,6 @@ async function entrenarModelo(animar = true) {
     mseFinal = mseActual;
 
     if (mseActual === 0) {
-      // El modelo ya no cometió errores en esta pasada; la convergencia ocurrió en la época previa
       epocaConvergencia = epoca - 1;
       break;
     }
@@ -130,22 +120,21 @@ async function entrenarModelo(animar = true) {
     epocaConvergencia = epoca;
 
     if (animar) {
-      actualizarInterfaz(datos, epoca, mseActual, false);
+      actualizarInterfaz(epoca, mseActual, false);
       await esperar(220);
     }
   }
 
-  actualizarInterfaz(datos, epocaConvergencia, mseFinal, true);
+  actualizarInterfaz(epocaConvergencia, mseFinal, true);
 
-  if (trainBtn) {
-    trainBtn.disabled = false;
-    trainBtn.textContent = 'Entrenar Modelo';
+  if (btn = trainBtn) {
+    btn.disabled = false;
+    btn.textContent = 'Entrenar Modelo';
   }
 
   entrenando = false;
 }
 
-// Calcula la prueba individual (funciona tanto con <select> como con <input type="number">)
 function calcularPruebaIndividual() {
   const inputX1 = document.getElementById('inputX1');
   const inputX2 = document.getElementById('inputX2');
@@ -162,7 +151,31 @@ function calcularPruebaIndividual() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // 1. Eventos del simulador
+  // 1. Visor de cambio de imágenes
+  const botonesImg = document.querySelectorAll('.img-switch-btn');
+  const galleryImg = document.getElementById('galleryImage');
+  const galleryCaption = document.getElementById('galleryCaption');
+
+  botonesImg.forEach((boton) => {
+    boton.addEventListener('click', () => {
+      const idx = parseInt(boton.getAttribute('data-img'), 10);
+      const item = GALERIA_IMAGENES[idx];
+      if (!item || !galleryImg || !galleryCaption) return;
+
+      galleryImg.src = item.src;
+      galleryImg.alt = item.alt;
+      galleryCaption.innerHTML = item.caption;
+
+      botonesImg.forEach((b) => {
+        b.classList.remove('btn-primary');
+        b.classList.add('btn-outline');
+      });
+      boton.classList.remove('btn-outline');
+      boton.classList.add('btn-primary');
+    });
+  });
+
+  // 2. Simulador
   const trainBtn = document.getElementById('trainBtn');
   const gateSelect = document.getElementById('gateSelect');
   const inputX1 = document.getElementById('inputX1');
@@ -180,10 +193,9 @@ document.addEventListener('DOMContentLoaded', () => {
     inputX2.addEventListener('input', calcularPruebaIndividual);
   }
 
-  // Carga inicial instantánea al abrir la página
   entrenarModelo(false);
 
-  // 2. Menú responsive en móviles
+  // 3. Menú móvil
   const navToggle = document.getElementById('navToggle');
   const navLinks = document.getElementById('navLinks');
 
@@ -200,7 +212,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Animación de aparición al hacer scroll (.reveal)
+  // 4. Animaciones de aparición (.reveal)
   const elementosReveal = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
