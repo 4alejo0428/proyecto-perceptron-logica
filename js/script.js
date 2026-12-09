@@ -231,3 +231,82 @@ document.addEventListener('DOMContentLoaded', () => {
     elementosReveal.forEach((el) => el.classList.add('visible', 'active'));
   }
 });
+
+// =========================================================
+// Cuadro para ejecutar código de Python (Pyodide, se descarga al primer uso)
+// =========================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const pyCodigo = document.getElementById('pyCodigo');
+  if (!pyCodigo) return;
+
+  const pyOriginal = document.getElementById('pyFuente').textContent.replace(/^\n/, '');
+  const pySalida = document.getElementById('pySalida');
+  const pyEstado = document.getElementById('pyEstado');
+  const pyRun = document.getElementById('pyRun');
+  const PYODIDE_URL = 'https://cdn.jsdelivr.net/pyodide/v0.26.4/full/';
+  let pyodidePromesa = null;
+
+  pyCodigo.value = pyOriginal;
+
+  function cargarPyodide() {
+    if (!pyodidePromesa) {
+      pyodidePromesa = new Promise((resolve, reject) => {
+        const tag = document.createElement('script');
+        tag.src = PYODIDE_URL + 'pyodide.js';
+        tag.onload = () => loadPyodide({ indexURL: PYODIDE_URL }).then(resolve, reject);
+        tag.onerror = () => reject(new Error('No se pudo descargar Pyodide. Revisa tu conexión a internet.'));
+        document.head.appendChild(tag);
+      });
+      pyodidePromesa.catch(() => { pyodidePromesa = null; });
+    }
+    return pyodidePromesa;
+  }
+
+  function escribirSalida(texto) {
+    pySalida.textContent += texto + '\n';
+    pySalida.scrollTop = pySalida.scrollHeight;
+  }
+
+  async function ejecutarPython() {
+    pyRun.disabled = true;
+    pySalida.textContent = '';
+    try {
+      pyEstado.textContent = 'Cargando Python...';
+      const pyodide = await cargarPyodide();
+      pyodide.setStdout({ batched: escribirSalida });
+      pyodide.setStderr({ batched: escribirSalida });
+      pyodide.runPython("import sys; sys.argv = ['perceptron.py']");
+      pyEstado.textContent = 'Ejecutando...';
+      const globales = pyodide.toPy({ __name__: '__main__' });
+      try {
+        pyodide.runPython(pyCodigo.value, { globals: globales });
+      } finally {
+        globales.destroy();
+      }
+      pyEstado.textContent = 'Ejecución terminada sin errores.';
+    } catch (error) {
+      escribirSalida(String(error.message || error));
+      pyEstado.textContent = 'La ejecución terminó con un error (ver la salida).';
+    } finally {
+      pyRun.disabled = false;
+    }
+  }
+
+  pyRun.addEventListener('click', ejecutarPython);
+  document.getElementById('pyReset').addEventListener('click', () => {
+    pyCodigo.value = pyOriginal;
+    pyEstado.textContent = 'Código original restaurado.';
+  });
+  document.getElementById('pyClear').addEventListener('click', () => {
+    pySalida.textContent = '';
+  });
+  pyCodigo.addEventListener('keydown', (e) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      pyCodigo.setRangeText('    ', pyCodigo.selectionStart, pyCodigo.selectionEnd, 'end');
+    } else if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+      e.preventDefault();
+      if (!pyRun.disabled) ejecutarPython();
+    }
+  });
+});

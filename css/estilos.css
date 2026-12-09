@@ -693,3 +693,42 @@ footer {
     display: flex;
   }
 }
+
+/* Cuadro para ejecutar código de Python */
+.python-box {
+  margin-top: 2.5rem;
+  background: linear-gradient(160deg, #101833 0%, #171d42 100%);
+  border: 1px solid var(--border-glow);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-card);
+}
+.python-box h3 { margin: 0 0 0.3rem; }
+.py-ayuda { margin: 0 0 1rem; color: var(--text-secondary); font-size: 0.92rem; }
+.python-toolbar { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
+.py-estado { margin: 0.9rem 0 1rem; color: var(--text-muted); font-size: 0.9rem; }
+.python-panes { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.python-panes > div { min-width: 0; }
+.py-label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; color: var(--blue-electric); }
+.py-codigo, .consola {
+  width: 100%;
+  height: 420px;
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--bg-navy-deep);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  tab-size: 4;
+  overflow: auto;
+}
+.py-codigo { resize: vertical; white-space: pre; }
+.consola { white-space: pre; color: var(--emerald-ok); }
+.py-codigo:focus-visible, .consola:focus-visible { outline: 2px solid var(--violet-accent); outline-offset: 2px; }
+@media (max-width: 900px) {
+  .python-panes { grid-template-columns: 1fr; }
+  .py-codigo, .consola { height: 320px; }
+}
