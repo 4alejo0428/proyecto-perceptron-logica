@@ -17,9 +17,14 @@ Nota:
       función de activación diferenciable como la sigmoide para derivar el MSE),
       el perceptrón clásico actualiza sus parámetros directamente a partir del
       error discreto (y - y_pred) en {-1, 0, +1}.
+    - Ademas se incluye la clase NeuronaSigmoide: una neurona con activacion
+      sigmoide entrenada por DESCENSO DEL GRADIENTE minimizando el MSE
+      (theta_nuevo = theta_actual - alfa * gradiente). No es el perceptron
+      clasico: es una variante para mostrar el metodo de optimizacion.
 """
 
 import argparse
+import math
 import random
 from typing import List, Tuple
 
@@ -167,6 +172,69 @@ class Perceptron:
             )
 
 
+class NeuronaSigmoide:
+    """Neurona sigmoide entrenada por DESCENSO DEL GRADIENTE sobre el MSE."""
+
+    def __init__(self, tasa_aprendizaje: float = 2.0, max_epocas: int = 20000,
+                 tolerancia: float = 0.01, semilla: int = 42) -> None:
+        self.tasa_aprendizaje = tasa_aprendizaje
+        self.max_epocas = max_epocas
+        self.tolerancia = tolerancia
+        generador = random.Random(semilla)
+        self.pesos: List[float] = [generador.uniform(-0.5, 0.5) for _ in range(2)]
+        self.sesgo: float = generador.uniform(-0.5, 0.5)
+        self.historial_mse: List[float] = []
+        self.convergio = False
+
+    @staticmethod
+    def sigmoide(z: float) -> float:
+        """sigma(z) = 1 / (1 + e^(-z)); derivada: sigma(z) * (1 - sigma(z))."""
+        return 1.0 / (1.0 + math.exp(-z))
+
+    def salida(self, x: List[int]) -> float:
+        """y_pred = sigma(w1*x1 + w2*x2 + b), un valor continuo en (0, 1)."""
+        z = sum(w * xi for w, xi in zip(self.pesos, x)) + self.sesgo
+        return self.sigmoide(z)
+
+    def predecir(self, x: List[int]) -> int:
+        """Umbral 0.5 para obtener la salida binaria final."""
+        return 1 if self.salida(x) >= 0.5 else 0
+
+    def entrenar(self, datos: List[List[int]], esperadas: List[int],
+                 verbose: bool = True, mostrar_cada: int = 100) -> None:
+        n = len(datos)
+        for epoca in range(1, self.max_epocas + 1):
+            salidas = [self.salida(x) for x in datos]
+            # Funcion de costo J = MSE = (1/n) * suma((y - y_pred)^2)
+            mse = sum((y - s) ** 2 for y, s in zip(esperadas, salidas)) / n
+            self.historial_mse.append(mse)
+            correctas = all(self.predecir(x) == y for x, y in zip(datos, esperadas))
+            if verbose and (epoca == 1 or epoca % mostrar_cada == 0):
+                print(f"Época {epoca:5d} | MSE: {mse:.6f} | "
+                      f"Pesos: {[round(w, 4) for w in self.pesos]} | Sesgo: {self.sesgo:+.4f}")
+            if mse < self.tolerancia and correctas:
+                self.convergio = True
+                if verbose:
+                    print(f"[OK] Convergencia en la época {epoca} (MSE = {mse:.6f}).")
+                break
+
+            # Gradiente del MSE (regla de la cadena):
+            #   dJ/dw_j = (2/n) * suma((y_pred - y) * y_pred * (1 - y_pred) * x_j)
+            #   dJ/db   = (2/n) * suma((y_pred - y) * y_pred * (1 - y_pred))
+            grad_w = [0.0, 0.0]
+            grad_b = 0.0
+            for x, y, s in zip(datos, esperadas, salidas):
+                delta = (2.0 / n) * (s - y) * s * (1.0 - s)
+                for j in range(2):
+                    grad_w[j] += delta * x[j]
+                grad_b += delta
+
+            # Descenso del gradiente: theta_nuevo = theta_actual - alfa * gradiente
+            for j in range(2):
+                self.pesos[j] -= self.tasa_aprendizaje * grad_w[j]
+            self.sesgo -= self.tasa_aprendizaje * grad_b
+
+
 def evaluar_compuerta(
     nombre_compuerta: str,
     entradas: List[List[int]],
@@ -289,6 +357,16 @@ def main() -> None:
         tasa_aprendizaje=0.1,
         semilla=42,
     )
+
+    # Descenso del gradiente sobre el MSE (neurona sigmoide)
+    for nombre, salidas in [("AND (Y)", salidas_and), ("OR (O)", salidas_or)]:
+        print("=" * 72)
+        print(f"DESCENSO DEL GRADIENTE (NEURONA SIGMOIDE): {nombre}")
+        print("=" * 72)
+        neurona = NeuronaSigmoide()
+        neurona.entrenar(entradas_binarias, salidas)
+        print("Predicciones:", [neurona.predecir(x) for x in entradas_binarias],
+              "| Esperado:", salidas, "\n")
 
     if args.interactivo:
         modo_interactivo(perceptron_and, perceptron_or)
